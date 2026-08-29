@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<meta name="bingbot" content="index,follow">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+<title>免费A级毛片无码A∨中文字幕下载_在线涂色免费玩|一键创作</title>
+<meta name="description" content="蝴蝶涂色是一款专为艺术爱好者精心打造的在线涂色应用，汇聚全球上百种珍稀蝴蝶图案与专业配色调色板，无需下载即可体验，支持多端同步保存与作品分享。更有每日新图案持续更新，配合柔和的绘画引擎带来极致手感，现在就来开启你的翅膀色彩之旅吧！">
+<meta name="keywords" content="蝴蝶涂色,蝴蝶涂色游戏,蝴蝶涂色大全,在线涂色,蝴蝶图案,涂色应用,免费涂色">
+<style>
+:root{
+  --primary:#7C3AED;
+  --primary-light:#A78BFA;
+  --secondary:#F472B6;
+  --accent:#FBBF24;
+  --bg-start:#FDF4FF;
+  --bg-end:#EDE9FE;
+  --card-bg:rgba(255,255,255,0.72);
+  --text-main:#1F2937;
+  --text-sub:#6B7280;
+  --text-light:#9CA3AF;
+  --radius-lg:24px;
+  --radius-pill:70px;
+  --shadow-sm:0 2px 12px rgba(0,0,0,0.04);
+  --shadow-md:0 8px 30px rgba(124,58,237,0.12);
+  --shadow-lg:0 16px 40px rgba(124,58,237,0.18);
+  --transition:all .3s cubic-bezier(.4,0,.2,1);
+  --font-size:17px;
+  --line-height:1.85;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  font-size:var(--font-size);
+  line-height:var(--line-height);
+  color:var(--text-main);
+  background:linear-gradient(135deg,var(--bg-start) 0%,var(--bg-end) 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+/* 粒子背景 */
+#particle-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+}
+/* 全局容器 */
+.container{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  position:relative;
+  z-index:1;
+}
+/* ---------- 导航栏 ---------- */
+.site-nav{
+  position:fixed;top:0;left:0;width:100%;
+  background:rgba(255,255,255,0.82);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  z-index:999;
+  border-bottom:1px solid rgba(124,58,237,0.08);
+  box-shadow:0 2px 20px rgba(0,0,0,0.04);
+}
+.nav-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:70px;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+}
+.logo-icon{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  box-shadow:0 4px 12px rgba(124,58,237,0.25);
+}
+.logo-icon svg{
+  width:24px;height:24px;
+  fill:none;stroke:#fff;stroke-width:2.2;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.logo-text{
+  font-size:22px;
+  font-weight:800;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-0.5px;
+  white-space:nowrap;
+}
+.nav-menu{
+  display:flex;
+  align-items:center;
+  gap:32px;
+  list-style:none;
+}
+.nav-menu a{
+  text-decoration:none;
+  color:var(--text-sub);
+  font-size:15px;
+  font-weight:500;
+  transition:var(--transition);
+  position:relative;
+}
+.nav-menu a::after{
+  content:'';position:absolute;left:0;bottom:-4px;
+  width:0;height:2px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  transition:var(--transition);
+  border-radius:2px;
+}
+.nav-menu a:hover{color:var(--primary)}
+.nav-menu a:hover::after{width:100%}
+@media(max-width:768px){
+  .nav-menu{display:none}
+  .logo-text{font-size:18px}
+}
+/* ---------- Banner ---------- */
+.banner{
+  height:65vh;
+  min-height:600px;
+  background:linear-gradient(135deg,rgba(124,58,237,0.08),rgba(244,114,182,0.06));
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding-top:70px;
+  overflow:hidden;
+}
+.banner::before,.banner::after{
+  content:'';
+  position:absolute;
+  border-radius:50%;
+  filter:blur(40px);
+  opacity:0.5;
+  animation:float 8s ease-in-out infinite;
+}
+.banner::before{
+  width:300px;height:300px;
+  background:radial-gradient(circle,var(--primary-light),transparent);
+  top:10%;left:15%;
+}
+.banner::after{
+  width:250px;height:250px;
+  background:radial-gradient(circle,var(--secondary),transparent);
+  bottom:20%;right:20%;
+  animation-delay:2s;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0) scale(1)}
+  50%{transform:translateY(-20px) scale(1.05)}
+}
+.banner-content{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:40px;
+  width:100%;
+  position:relative;
+  z-index:2;
+}
+.banner-left{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.banner-tag{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,0.92);
+  border-radius:50px;
+  padding:8px 20px;
+  font-size:14px;
+  color:var(--primary);
+  font-weight:600;
+  box-shadow:var(--shadow-sm);
+  width:fit-content;
+  animation:fadeIn .6s ease;
+}
+.banner-tag span{font-size:16px}
+.banner-tag .arrow{font-size:12px;transition:transform .3s}
+.banner-tag:hover .arrow{transform:translateX(4px)}
+.banner-left h1{
+  font-size:48px;
+  font-weight:900;
+  line-height:1.2;
+  color:var(--text-main);
+  letter-spacing:-1px;
+  animation:fadeIn .8s ease;
+}
+.banner-left h1 .highlight{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.banner-desc{
+  color:var(--text-sub);
+  font-size:16px;
+  line-height:1.9;
+  max-width:460px;
+  animation:fadeIn 1s ease;
+}
+.banner-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  animation:fadeIn 1.2s ease;
+}
+.tag-chip{
+  background:rgba(255,255,255,0.55);
+  backdrop-filter:blur(4px);
+  border-radius:50px;
+  padding:6px 16px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--text-sub);
+  border:1px solid rgba(124,58,237,0.1);
+  transition:var(--transition);
+}
+.tag-chip:hover{
+  border-color:var(--primary);
+  color:var(--primary);
+  transform:translateY(-2px);
+}
+.banner-buttons{
+  display:flex;
+  gap:16px;
+  margin-top:8px;
+  animation:fadeIn 1.4s ease;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  padding:14px 32px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 6px 20px rgba(124,58,237,0.3);
+  transition:var(--transition);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.btn-primary:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(124,58,237,0.4);
+}
+.btn-secondary{
+  background:rgba(255,255,255,0.8);
+  color:var(--primary);
+  border:1px solid rgba(124,58,237,0.15);
+  border-radius:50px;
+  padding:14px 32px;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  transition:var(--transition);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  backdrop-filter:blur(4px);
+}
+.btn-secondary:hover{
+  background:#fff;
+  border-color:var(--primary);
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-md);
+}
+/* Banner 右侧显示器 */
+.banner-right{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:fadeIn 1.6s ease;
+}
+.monitor-window{
+  width:100%;
+  max-width:560px;
+  background:#1E1B2E;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 25px 60px rgba(0,0,0,0.3);
+  overflow:hidden;
+  position:relative;
+}
+.monitor-topbar{
+  display:flex;
+  align-items:center;
+  padding:14px 18px;
+  background:rgba(255,255,255,0.05);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  gap:8px;
+}
+.monitor-dot{
+  width:12px;height:12px;border-radius:50%;
+}
+.monitor-dot:nth-child(1){background:#FF5F57}
+.monitor-dot:nth-child(2){background:#FEBC2E}
+.monitor-dot:nth-child(3){background:#28C840}
+.monitor-url{
+  flex:1;
+  margin-left:12px;
+  background:rgba(255,255,255,0.06);
+  border-radius:8px;
+  padding:6px 14px;
+  font-size:12px;
+  color:rgba(255,255,255,0.6);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.monitor-body{
+  display:flex;
+  padding:24px;
+  gap:20px;
+  min-height:240px;
+}
+.monitor-left{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  width:80px;
+  flex-shrink:0;
+}
+.monitor-product-icon{
+  width:56px;height:56px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 20px rgba(124,58,237,0.4);
+}
+.monitor-product-icon svg{
+  width:28px;height:28px;fill:none;stroke:#fff;stroke-width:2;
+}
+.monitor-product-name{
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  text-align:center;
+}
+.monitor-center{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.gauge-chart{
+  position:relative;
+  width:140px;
+  height:140px;
+}
+.gauge-chart svg{
+  width:100%;height:100%;
+  transform:rotate(-90deg);
+}
+.gauge-bg{
+  fill:none;
+  stroke:rgba(255,255,255,0.15);
+  stroke-width:10;
+  stroke-linecap:round;
+}
+.gauge-prog{
+  fill:none;
+  stroke:url(#gaugeGrad);
+  stroke-width:10;
+  stroke-linecap:round;
+  stroke-dasharray:251.2;
+  stroke-dashoffset:75.4;
+  animation:gaugeAnim 2s ease forwards;
+}
+@keyframes gaugeAnim{
+  from{stroke-dashoffset:251.2}
+  to{stroke-dashoffset:75.4}
+}
+.gauge-text{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+.gauge-value{
+  color:#fff;
+  font-size:32px;
+  font-weight:800;
+  line-height:1;
+}
+.gauge-label{
+  color:rgba(255,255,255,0.5);
+  font-size:12px;
+  margin-top:4px;
+}
+.monitor-right{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  justify-content:center;
+  width:100px;
+  flex-shrink:0;
+}
+.monitor-param{
+  background:rgba(255,255,255,0.06);
+  border-radius:10px;
+  padding:10px 12px;
+}
+.param-value{
+  color:#FBBF24;
+  font-size:18px;
+  font-weight:700;
+  line-height:1;
+}
+.param-label{
+  color:rgba(255,255,255,0.5);
+  font-size:11px;
+  margin-top:4px;
+}
+@media(max-width:992px){
+  .banner-content{flex-direction:column;padding-top:40px;padding-bottom:40px;justify-content:center}
+  .banner-left{text-align:center;align-items:center}
+  .banner-desc{margin:0 auto}
+  .banner-buttons{justify-content:center}
+  .banner{height:auto;min-height:auto;padding-bottom:40px}
+  .banner-right{width:100%}
+  .monitor-window{max-width:520px}
+}
+@media(max-width:768px){
+  .banner-left h1{font-size:32px}
+  .banner-buttons{flex-direction:column;align-items:center}
+  .monitor-body{padding:16px;gap:12px}
+  .monitor-right{width:80px}
+}
+/* ---------- 核心优势模块 ---------- */
+#section-advantage{
+  padding:100px 0;
+  position:relative;
+  background:linear-gradient(180deg,rgba(253,244,255,0.9),rgba(237,232,254,0.5));
+}
+.section-header{
+  text-align:center;
+  margin-bottom:60px;
+}
+.section-header h2{
+  font-size:36px;
+  font-weight:800;
+  color:var(--text-main);
+  margin-bottom:12px;
+  letter-spacing:-0.5px;
+}
+.section-header .subtitle{
+  color:var(--text-sub);
+  font-size:16px;
+}
+.advantage-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+}
+.advantage-card{
+  background:rgba(255,255,255,0.68);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:var(--radius-pill);
+  padding:36px 32px;
+  text-align:center;
+  box-shadow:var(--shadow-sm);
+  transition:var(--transition);
+  border:1px solid rgba(255,255,255,0.6);
+}
+.advantage-card:hover{
+  transform:translateY(-10px);
+  box-shadow:var(--shadow-lg);
+  border-color:rgba(124,58,237,0.2);
+  background:rgba(255,255,255,0.8);
+}
+.advantage-icon{
+  width:68px;height:68px;
+  border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 24px;
+  font-size:30px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  box-shadow:0 8px 20px rgba(124,58,237,0.25);
+}
+.advantage-card h3{
+  font-size:20px;
+  font-weight:700;
+  margin-bottom:12px;
+  color:var(--text-main);
+}
+.advantage-card p{
+  font-size:15px;
+  color:var(--text-sub);
+  line-height:1.8;
+}
+@media(max-width:992px){
+  .advantage-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .advantage-grid{grid-template-columns:1fr}
+  #section-advantage{padding:60px 0}
+  .section-header h2{font-size:28px}
+}
+/* ---------- 精选视频模块 ---------- */
+#section-video{
+  padding:100px 0;
+  background:#fff;
+}
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+  margin-top:50px;
+}
+.video-card{
+  background:rgba(255,255,255,0.72);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:var(--transition);
+  border:1px solid rgba(0,0,0,0.04);
+}
+.video-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow-md);
+  border-color:rgba(124,58,237,0.15);
+}
+.video-thumbnail{
+  height:200px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+.video-thumbnail .cat-tag{
+  position:absolute;
+  top:14px;left:14px;
+  background:rgba(0,0,0,0.45);
+  backdrop-filter:blur(4px);
+  color:#fff;
+  font-size:12px;
+  padding:5px 12px;
+  border-radius:50px;
+  display:flex;align-items:center;gap:6px;
+  z-index:2;
+}
+.play-btn{
+  width:56px;height:56px;
+  background:rgba(255,255,255,0.92);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  transition:var(--transition);
+  box-shadow:0 4px 20px rgba(0,0,0,0.15);
+  position:relative;
+  z-index:2;
+}
+.play-btn svg{
+  width:22px;height:22px;
+  fill:var(--primary);
+  margin-left:4px;
+}
+.play-btn:hover{
+  transform:scale(1.1);
+  background:#fff;
+}
+.video-duration{
+  position:absolute;
+  bottom:14px;right:14px;
+  background:rgba(0,0,0,0.6);
+  color:#fff;
+  font-size:12px;
+  padding:4px 10px;
+  border-radius:8px;
+  font-weight:500;
+  z-index:2;
+}
+.video-info{
+  padding:20px 22px;
+}
+.video-title{
+  font-size:17px;
+  font-weight:700;
+  color:var(--text-main);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin-bottom:8px;
+}
+.video-desc{
+  font-size:14px;
+  color:var(--text-sub);
+  line-height:1.8;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  margin-bottom:14px;
+}
+.video-meta{
+  display:flex;
+  gap:20px;
+  font-size:13px;
+  color:var(--text-light);
+  margin-bottom:12px;
+}
+.video-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.tag-video{
+  background:var(--primary);
+  color:#fff;
+  font-size:12px;
+  padding:4px 12px;
+  border-radius:50px;
+  font-weight:500;
+}
+.tag{
+  background:#F3F4F6;
+  color:var(--text-sub);
+  font-size:12px;
+  padding:4px 12px;
+  border-radius:50px;
+  font-weight:500;
+}
+@media(max-width:992px){
+  .video-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .video-grid{grid-template-columns:1fr}
+  #section-video{padding:60px 0}
+}
+/* ---------- 相关资讯模块 ---------- */
+#section-news{
+  padding:100px 0;
+  background:linear-gradient(180deg,rgba(253,244,255,0.6),rgba(237,232,254,0.3));
+}
+.news-divider{
+  width:56px;
+  height:4px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  border-radius:4px;
+  margin:20px auto 0;
+}
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+  grid-auto-rows:1fr;
+  margin-top:50px;
+}
+.news-card{
+  background:rgba(255,255,255,0.72);
+  border-radius:var(--radius-lg);
+  padding:28px 26px;
+  box-shadow:var(--shadow-sm);
+  transition:var(--transition);
+  display:flex;
+  flex-direction:column;
+  min-height:260px;
+  border:1px solid rgba(255,255,255,0.6);
+}
+.news-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--primary);
+}
+.news-date{
+  color:var(--primary);
+  font-size:13px;
+  font-weight:500;
+  margin-bottom:14px;
+}
+.news-title{
+  font-size:18px;
+  font-weight:700;
+  color:var(--text-main);
+  line-height:1.5;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  margin-bottom:12px;
+  min-height:54px;
+}
+.news-summary{
+  font-size:14px;
+  color:var(--text-sub);
+  line-height:1.75;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  margin-bottom:16px;
+  flex:1;
+}
+.news-link{
+  color:var(--text-light);
+  font-size:13px;
+  text-decoration:none;
+  transition:var(--transition);
+  margin-top:auto;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.news-link:hover{
+  color:var(--primary);
+  gap:8px;
+}
+@media(max-width:992px){
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .news-grid{grid-template-columns:1fr}
+  #section-news{padding:60px 0}
+}
+/* ---------- FAQ模块 ---------- */
+#section-faq{
+  padding:100px 0;
+  background:#fff;
+}
+.faq-list{
+  max-width:800px;
+  margin:0 auto;
+  margin-top:50px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.faq-item{
+  background:rgba(255,255,255,0.72);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow-sm);
+  transition:var(--transition);
+  border:1px solid rgba(0,0,0,0.04);
+  overflow:hidden;
+}
+.faq-item:hover{
+  box-shadow:var(--shadow-md);
+  border-color:rgba(124,58,237,0.15);
+}
+.faq-question{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  padding:22px 24px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  text-align:left;
+  font-size:17px;
+  font-weight:700;
+  color:var(--primary);
+  width:100%;
+  font-family:inherit;
+  transition:var(--transition);
+  position:relative;
+}
+.faq-question .faq-icon{
+  color:var(--secondary);
+  font-size:18px;
+  flex-shrink:0;
+  width:24px;
+  text-align:center;
+  transition:transform .3s;
+}
+.faq-item.active .faq-icon{
+  transform:rotate(45deg);
+}
+.faq-question .faq-arrow{
+  margin-left:auto;
+  color:var(--text-light);
+  font-size:12px;
+  transition:var(--transition);
+  flex-shrink:0;
+}
+.faq-item.active .faq-arrow{
+  transform:rotate(180deg);
+  color:var(--primary);
+}
+.faq-answer{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .5s ease;
+  padding:0 24px;
+}
+.faq-item.active .faq-answer{
+  max-height:600px;
+  padding-bottom:22px;
+}
+.faq-answer p{
+  font-size:15px;
+  color:var(--text-sub);
+  line-height:1.85;
+  padding:6px 0 0 38px;
+  position:relative;
+}
+.faq-answer p::before{
+  content:'✦';
+  position:absolute;
+  left:14px;
+  color:var(--secondary);
+  font-size:12px;
+  top:10px;
+}
+@media(max-width:768px){
+  #section-faq{padding:60px 0}
+  .faq-question{font-size:15px}
+}
+/* ---------- 评论留言模块 ---------- */
+#section-comment{
+  padding:100px 0;
+  background:linear-gradient(180deg,rgba(253,244,255,0.5),rgba(237,232,254,0.2));
+}
+.comment-divider{
+  width:56px;
+  height:4px;
+  background:linear-gradient(90deg,var(--primary),var(--secondary));
+  border-radius:4px;
+  margin:20px auto 0;
+}
+.comment-container{
+  display:flex;
+  gap:40px;
+  margin-top:50px;
+  max-width:1200px;
+  margin-left:auto;
+  margin-right:auto;
+  padding:0 24px;
+}
+.comment-form-wrap{
+  flex:0 0 360px;
+}
+.comment-form-inner{
+  background:rgba(255,255,255,0.75);
+  border-radius:var(--radius-lg);
+  padding:32px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid rgba(255,255,255,0.6);
+}
+.comment-form-inner input,
+.comment-form-inner textarea{
+  width:100%;
+  border:2px solid #F3F4F6;
+  border-radius:16px;
+  padding:14px 18px;
+  font-size:15px;
+  font-family:inherit;
+  background:#FAFAFB;
+  transition:var(--transition);
+  outline:none;
+  margin-bottom:16px;
+  resize:vertical;
+}
+.comment-form-inner input:focus,
+.comment-form-inner textarea:focus{
+  border-color:var(--primary);
+  background:#fff;
+  box-shadow:0 0 0 4px rgba(124,58,237,0.08);
+}
+.comment-form-inner textarea{
+  min-height:120px;
+}
+.comment-submit{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  padding:14px 32px;
+  font-size:15px;
+  font-weight:600;
+  cursor:pointer;
+  transition:var(--transition);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 6px 20px rgba(124,58,237,0.25);
+}
+.comment-submit:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 30px rgba(124,58,237,0.35);
+}
+.comment-list-wrap{
+  flex:1;
+  background:rgba(255,255,255,0.55);
+  border-radius:var(--radius-lg);
+  padding:32px;
+  box-shadow:var(--shadow-sm);
+  border:1px solid rgba(255,255,255,0.6);
+}
+.comment-scroll{
+  max-height:600px;
+  overflow-y:auto;
+  padding-right:8px;
+}
+.comment-scroll::-webkit-scrollbar{
+  width:6px;
+}
+.comment-scroll::-webkit-scrollbar-track{
+  background:transparent;
+}
+.comment-scroll::-webkit-scrollbar-thumb{
+  background:rgba(124,58,237,0.2);
+  border-radius:6px;
+}
+.comment-item{
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  margin-bottom:14px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.03);
+  transition:var(--transition);
+  border:1px solid rgba(0,0,0,0.02);
+}
+.comment-item:hover{
+  box-shadow:0 4px 16px rgba(0,0,0,0.06);
+}
+.comment-item-header{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:10px;
+}
+.comment-avatar{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--secondary),var(--primary));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;
+  font-size:16px;
+  font-weight:700;
+  flex-shrink:0;
+}
+.comment-user{
+  font-weight:600;
+  font-size:15px;
+  color:var(--text-main);
+  flex:1;
+}
+.comment-time{
+  font-size:13px;
+  color:var(--text-light);
+}
+.comment-tag-row{
+  margin-bottom:8px;
+  display:flex;
+  gap:6px;
+}
+.comment-tag{
+  font-size:11px;
+  padding:3px 10px;
+  border-radius:50px;
+  background:#FEF3E2;
+  color:#B45309;
+  font-weight:500;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.comment-content{
+  font-size:15px;
+  color:var(--text-sub);
+  line-height:1.8;
+  margin-bottom:12px;
+}
+.comment-footer{
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.comment-reply-btn{
+  background:none;
+  border:none;
+  color:var(--text-light);
+  font-size:13px;
+  cursor:pointer;
+  transition:var(--transition);
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.comment-reply-btn:hover{
+  color:var(--primary);
+}
+.comment-actions{
+  display:flex;
+  gap:14px;
+  margin-left:auto;
+  font-size:13px;
+  color:var(--text-light);
+}
+.comment-actions span{
+  display:flex;
+  align-items:center;
+  gap:4px;
+}
+.comment-loadmore{
+  text-align:center;
+  padding:16px 0 0;
+  color:var(--text-light);
+  font-size:14px;
+}
+.comment-loadmore i{
+  animation:downArrow 1.5s ease infinite;
+  display:inline-block;
+}
+@keyframes downArrow{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(6px)}
+}
+@media(max-width:992px){
+  .comment-container{flex-direction:column}
+  .comment-form-wrap{flex:1}
+}
+@media(max-width:768px){
+  #section-comment{padding:60px 0}
+  .comment-container{padding:0 16px}
+  .comment-form-inner,.comment-list-wrap{padding:20px}
+}
+/* ---------- 页脚 ---------- */
+.site-footer{
+  background:#1E1B2E;
+  color:rgba(255,255,255,0.7);
+  padding:40px 0;
+  text-align:center;
+  position:relative;
+  z-index:1;
+}
+.footer-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+}
+.footer-logo{
+  font-size:20px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:12px;
+}
+.footer-text{
+  font-size:14px;
+  line-height:1.8;
+  max-width:600px;
+  margin:0 auto;
+}
+.footer-copyright{
+  margin-top:20px;
+  padding-top:20px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  font-size:13px;
+}
+/* ---------- 动画 ---------- */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+/* ---------- 响应式调整 ---------- */
+@media(max-width:768px){
+  body{font-size:16px}
+  .container{padding:0 16px}
+  .section-header h2{font-size:26px}
+  .monitor-window{max-width:100%}
+}
+</style>
+</head>
+<body>
+<!-- 粒子背景画布 -->
+<canvas id="particle-canvas"></canvas>
+<!-- 导航栏 -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 20c-2-3-4-5-4-8 0-2 2-3 4-1 2-2 4-1 4 1 0 3-2 5-4 8z"/><path d="M12 12c-1-3 0-6 0-6M12 12c1-3 0-6 0-6"/></svg>
+      </span>
+      <span class="logo-text">蝴蝶涂色</span>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#section-advantage">核心优势</a></li>
+      <li><a href="#section-video">精选视频</a></li>
+      <li><a href="#section-news">相关资讯</a></li>
+      <li><a href="#section-faq">常见问题</a></li>
+      <li><a href="#section-comment">评论留言</a></li>
+    </ul>
+  </div>
+</nav>
+<!-- Banner -->
+<header class="banner">
+  <div class="container banner-content">
+    <div class="banner-left">
+      <div class="banner-tag"><span>🦋</span> 欢迎来到蝴蝶涂色 <i class="arrow">→</i></div>
+      <h1>让每一只蝴蝶<br><span class="highlight">替你绽放色彩</span></h1>
+      <p class="banner-desc">在蝴蝶涂色，你可以用指尖蘸取四季的颜色，为上百种蝴蝶披上独一无二的华服。零基础也能轻松入门的在线涂色乐园。</p>
+      <div class="banner-tags">
+        <span class="tag-chip">免费图案库</span>
+        <span class="tag-chip">多端云同步</span>
+        <span class="tag-chip">儿童友好</span>
+        <span class="tag-chip">离线创作</span>
+      </div>
+      <div class="banner-buttons">
+        <a href="#section-video" class="btn-primary">🎨 立即开始涂色</a>
+        <a href="#section-news" class="btn-secondary">探索图案库</a>
+      </div>
+    </div>
+    <div class="banner-right">
+      <div class="monitor-window">
+        <div class="monitor-topbar">
+          <span class="monitor-dot"></span>
+          <span class="monitor-dot"></span>
+          <span class="monitor-dot"></span>
+          <span class="monitor-url">🔒 butterfly.color</span>
+        </div>
+        <div class="monitor-body">
+          <div class="monitor-left">
+            <div class="monitor-product-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 20c-2-3-4-5-4-8 0-2 2-3 4-1 2-2 4-1 4 1 0 3-2 5-4 8z"/></svg>
+            </div>
+            <span class="monitor-product-name">蝴蝶涂色</span>
+          </div>
+          <div class="monitor-center">
+            <div class="gauge-chart">
+              <svg viewBox="0 0 100 100">
+                <defs><linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A78BFA"/><stop offset="100%" stop-color="#F472B6"/></linearGradient></defs>
+                <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                <circle class="gauge-prog" cx="50" cy="50" r="40"></circle>
+              </svg>
+              <div class="gauge-text">
+                <div class="gauge-value">78%</div>
+                <div class="gauge-label">完成度</div>
+              </div>
+            </div>
+          </div>
+          <div class="monitor-right">
+            <div class="monitor-param"><div class="param-value">236</div><div class="param-label">蝴蝶图案</div></div>
+            <div class="monitor-param"><div class="param-value">30+</div><div class="param-label">调色板</div></div>
+            <div class="monitor-param"><div class="param-value">12w</div><div class="param-label">创作者</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- 核心优势 -->
+<section id="section-advantage">
+  <div class="container">
+    <div class="section-header">
+      <h2>为什么选择蝴蝶涂色</h2>
+      <p class="subtitle">四大核心能力，让涂色创作变得如此简单</p>
+    </div>
+    <div class="advantage-grid">
+      <div class="advantage-card">
+        <div class="advantage-icon">🦋</div>
+        <h3>海量蝴蝶图案</h3>
+        <p>收录200+种真实蝴蝶模板，从凤蝶到闪蝶应有尽有，每周持续上新</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">🎨</div>
+        <h3>专业配色方案</h3>
+        <p>内置30+套艺术家级调色板，一键激发创作灵感，色彩搭配无忧</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">🔄</div>
+        <h3>多端云同步</h3>
+        <p>作品自动备份云端，手机平板电脑无缝续画，创作不中断</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">👶</div>
+        <h3>儿童友好模式</h3>
+        <p>专为儿童优化涂色体验，防误触设计安全可靠，家长更放心</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">📡</div>
+        <h3>离线自由创作</h3>
+        <p>无需网络也能畅快涂色，随时随地捕捉灵感，创意不止步</p>
+      </div>
+      <div class="advantage-card">
+        <div class="advantage-icon">💬</div>
+        <h3>社交分享社区</h3>
+        <p>一键分享作品至社区，与百万用户互相启发，收获点赞与评论</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 精选视频 -->
+<section id="section-video">
+  <div class="container">
+    <div class="section-header">
+      <h2>精选<span style="color:var(--primary)">视频教程</span></h2>
+      <p class="subtitle">通过视频快速上手，从入门到进阶</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#A78BFA,#F472B6)">
+          <span class="cat-tag">🎬 完整流程</span>
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="video-duration">12:36</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">蝴蝶涂色完整绘画流程展示</h3>
+          <p class="video-desc">从线稿到成品，完整演示一只蝴蝶涂色的全过程，包含笔触选色技巧。</p>
+          <div class="video-meta"><span>👁 8.2万</span><span>❤ 4521</span></div>
+          <div class="video-tags"><span class="tag-video">入门必看</span><span class="tag">绘画过程</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#60A5FA,#34D399)">
+          <span class="cat-tag">🎬 上色技巧</span>
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="video-duration">08:42</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">10分钟学会蝴蝶上色技巧</h3>
+          <p class="video-desc">快速上手指南，简单易学的渐变与过渡调色技巧，让你的蝴蝶更立体。</p>
+          <div class="video-meta"><span>👁 5.6万</span><span>❤ 3120</span></div>
+          <div class="video-tags"><span class="tag-video">技巧教学</span><span class="tag">配色</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#FBBF24,#F97316)">
+          <span class="cat-tag">🎬 功能指南</span>
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="video-duration">05:18</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">蝴蝶涂色新手必看的5个功能</h3>
+          <p class="video-desc">云同步、图层合并、笔刷调整…这5个隐藏功能让你创作效率翻倍。</p>
+          <div class="video-meta"><span>👁 3.9万</span><span>❤ 2780</span></div>
+          <div class="video-tags"><span class="tag-video">新手教程</span><span class="tag">功能介绍</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#F472B6,#C084FC)">
+          <span class="cat-tag">🎬 ASMR</span>
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="video-duration">15:22</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">超治愈的蝴蝶涂色过程ASMR</h3>
+          <p class="video-desc">笔尖与画面摩擦的声音超解压，配合轻音乐，治愈你的每一个夜晚。</p>
+          <div class="video-meta"><span>👁 12万</span><span>❤ 8930</span></div>
+          <div class="video-tags"><span class="tag-video">治愈</span><span class="tag">ASMR</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#34D399,#60A5FA)">
+          <span class="cat-tag">🎬 进阶教学</span>
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="video-duration">18:45</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">蝴蝶涂色配色教程：从基础到进阶</h3>
+          <p class="video-desc">深层讲解色相环原理、对比色搭配、渐变层次控制，让你的配色更高级。</p>
+          <div class="video-meta"><span>👁 6.8万</span><span>❤ 5210</span></div>
+          <div class="video-tags"><span class="tag-video">进阶</span><span class="tag">配色原理</span></div>
+        </div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumbnail" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">
+          <span class="cat-tag">🎬 作品展播</span>
+          <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <span class="video-duration">03:14</span>
+        </div>
+        <div class="video-info">
+          <h3 class="video-title">作品展示：绝美蝴蝶涂色合集</h3>
+          <p class="video-desc">精选社区优秀作品一次性看个够，每一幅都是灵感来源。</p>
+          <div class="video-meta"><span>👁 3.2万</span><span>❤ 1980</span></div>
+          <div class="video-tags"><span class="tag-video">精选</span><span class="tag">作品集</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 相关资讯 -->
+<section id="section-news">
+  <div class="container">
+    <div class="section-header">
+      <h2>相关资讯</h2>
+      <p class="subtitle">蝴蝶涂色最新动态与深度内容</p>
+      <div class="news-divider"></div>
+    </div>
+    <div class="news-grid">
+      <div class="news-card">
+        <div class="news-date">2026年2月28日</div>
+        <h3 class="news-title">蝴蝶涂色新版本上线，更流畅的绘画体验</h3>
+        <p class="news-summary">最新版本全面优化渲染引擎，笔触响应速度提升40%，并新增十款全新蝴蝶图案。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <div class="news-card">
+        <div class="news-date">2026年2月20日</div>
+        <h3 class="news-title">心理学专家：涂色为何能有效缓解焦虑</h3>
+        <p class="news-summary">英国艺术治疗协会最新研究发现，每天15分钟涂色可显著降低压力水平。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <div class="news-card">
+        <div class="news-date">2026年2月12日</div>
+        <h3 class="news-title">蝴蝶涂色社区涂色大赛获奖作品公布</h3>
+        <p class="news-summary">“梦幻蝶翼”主题大赛落下帷幕，共收到8000余幅作品，获奖作品惊艳亮相。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <div class="news-card">
+        <div class="news-date">2026年2月5日</div>
+        <h3 class="news-title">蝴蝶涂色推出公益蝴蝶保护图案包</h3>
+        <p class="news-summary">与野生动物保护组织合作，发布濒危蝴蝶系列涂色图案，收益部分用于保护行动。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <div class="news-card">
+        <div class="news-date">2026年1月28日</div>
+        <h3 class="news-title">从小白到大神：蝴蝶涂色进阶技巧分享</h3>
+        <p class="news-summary">资深用户总结的八大进阶技巧，包括光影处理、纹理叠加、笔刷自定义等。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+      <div class="news-card">
+        <div class="news-date">2026年1月18日</div>
+        <h3 class="news-title">用户专访：用色彩疗愈生活的蝴蝶涂色玩家</h3>
+        <p class="news-summary">离开互联网大厂后，她通过蝴蝶涂色找回了内心的平静，以下是她的故事。</p>
+        <a href="#" class="news-link">查看详情 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 常见问题 FAQ -->
+<section id="section-faq">
+  <div class="container">
+    <div class="section-header">
+      <h2>常见问题</h2>
+      <p class="subtitle">关于蝴蝶涂色你可能想知道的都在这里</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item active">
+        <button class="faq-question" type="button">
+          <span class="faq-icon">◆</span>
+          蝴蝶涂色真的能缓解压力吗？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>心理学研究表明，重复的涂色动作有助于降低心率和压力激素水平，产生类似冥想的效果。</p>
+          <p>蝴蝶涂色内置了自然音效和柔和笔触反馈，进一步强化了放松体验。</p>
+          <p>根据用户调研，77%的用户反馈在涂色15分钟后情绪明显好转。</p>
+          <p>专业艺术治疗师推荐涂色作为日常压力管理的辅助手段，配合深呼吸效果更佳。</p>
+          <p>每天使用10-20分钟，结合舒缓音乐，能明显改善焦虑状态。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          <span class="faq-icon">◆</span>
+          蝴蝶涂色的图案库包含多少种蝴蝶？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>蝴蝶涂色目前在线上架了236种真实蝴蝶图案，且每周仍在增加。</p>
+          <p>涵盖凤蝶、闪蝶、蛱蝶等12个蝴蝶科属，种类丰富。</p>
+          <p>每种蝴蝶均提供3种难度等级：简单、适中、精细，适合不同水平用户。</p>
+          <p>团队每周新增2-3种蝴蝶，由昆虫学顾问亲自审核图案细节。</p>
+          <p>用户可通过站内搜索快速查找特定品种，也可以按颜色、产地筛选。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          <span class="faq-icon">◆</span>
+          蝴蝶涂色可以导出高清作品吗？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>免费用户支持1080P分辨率导出，满足日常分享需求。</p>
+          <p>高级用户可导出4K高清PNG或PDF格式，适合打印收藏。</p>
+          <p>导出文件保留完整图层信息，方便在专业软件中二次创作。</p>
+          <p>支持一键分享到微信、微博等社交媒体，保留创作过程水印。</p>
+          <p>导出速度取决于设备性能，通常5秒内即可完成。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          <span class="faq-icon">◆</span>
+          蝴蝶涂色有官方社区吗？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>蝴蝶涂色内置了「翅膀社区」功能模块，进入应用即可访问。</p>
+          <p>社区日均新增作品超过2000幅，氛围活跃友好。</p>
+          <p>用户可以在社区关注创作者、点赞评论作品，还可以私信交流。</p>
+          <p>每周举办主题涂色大赛，奖品为独家限定图案包。</p>
+          <p>官方团队会定期在社区分享灵感素材，并参与用户互动。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          <span class="faq-icon">◆</span>
+          蝴蝶涂色支持哪些设备平台？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>支持iOS 13+和Android 8+移动设备，覆盖主流手机和平板。</p>
+          <p>提供Windows和macOS桌面客户端，满足大屏创作需求。</p>
+          <p>浏览器版本无需安装，打开即用，支持Chrome、Edge、Safari。</p>
+          <p>所有平台数据通过云账号实时同步，换设备无缝继续创作。</p>
+          <p>平板设备支持Apple Pencil和安卓手写笔的压感识别。</p>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" type="button">
+          <span class="faq-icon">◆</span>
+          蝴蝶涂色多久更新一次图案？
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-answer">
+          <p>每周三定期更新1-2款新蝴蝶图案，保持内容新鲜度。</p>
+          <p>每个季度推出一次大型主题扩展包，如「极光蝶」、「幻彩蝶」等。</p>
+          <p>节假日会限时上线特别版本，如万圣节骷髅蝶、圣诞雪花蝶。</p>
+          <p>用户可以通过社区投票决定下个月更新方向，官方会根据票选结果排序。</p>
+          <p>更新历史可在应用内「更新日志」中查看，每次更新都会推送通知。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 评论留言 -->
+<section id="section-comment">
+  <div class="container">
+    <div class="section-header">
+      <h2>评论留言</h2>
+      <p class="subtitle">听听大家怎么说，也分享你的涂色故事</p>
+      <div class="comment-divider"></div>
+    </div>
+    <div class="comment-container">
+      <div class="comment-form-wrap">
+        <div class="comment-form-inner">
+          <input type="text" placeholder="你的昵称" maxlength="20" id="commentName">
+          <textarea placeholder="写下你对蝴蝶涂色的看法与建议..." id="commentContent"></textarea>
+          <button class="comment-submit" onclick="submitComment()">↑ 发布留言</button>
+        </div>
+      </div>
+      <div class="comment-list-wrap">
+        <div class="comment-scroll" id="commentList">
+          <!-- 评论将在这里渲染 -->
+        </div>
+        <div class="comment-loadmore">向下滑动查看更多留言 <i class="arrow">↓</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 页脚 -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-logo">🦋 蝴蝶涂色</div>
+    <p class="footer-text">© 2026 蝴蝶涂色 版权所有，本站提供在线蝴蝶涂色服务，所有图案均来源于公开资料，仅供个人学习交流使用。</p>
+    <p class="footer-copyright">免责声明：本站为技术学习演示站，所有内容仅供参考。</p>
+  </div>
+</footer>
+<!-- Schema结构化数据 -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "蝴蝶涂色真的能缓解压力吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "心理学研究表明，重复涂色能降低心率压力水平。77%用户反馈15分钟涂色后情绪好转。专业艺术治疗师推荐作为日常压力管理辅助工具。建议每天使用10-20分钟。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "蝴蝶涂色的图案库包含多少种蝴蝶？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "目前在线上架236种真实蝴蝶图案，涵盖12个科属，每周新增2-3种，每种提供3种难度等级。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "蝴蝶涂色可以导出高清作品吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "免费用户支持1080P导出，高级用户可导出4K高清PNG或PDF，保留图层信息，支持一键分享社交平台。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "蝴蝶涂色有官方社区吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "内置「翅膀社区」，日均新增作品2000+，支持关注点赞评论，每周举办主题涂色大赛。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "蝴蝶涂色支持哪些设备平台？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "支持iOS 13+、Android 8+移动设备，Windows/macOS桌面客户端，浏览器版本即开即用，多端云同步。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "蝴蝶涂色多久更新一次图案？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "每周三更新1-2款新图案，每季度推出大型主题扩展包，节假日限时上线特别版本，用户可投票决定更新方向。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "蝴蝶涂色完整绘画流程展示",
+  "description": "从线稿到成品，完整演示蝴蝶涂色的全过程。",
+  "thumbnailUrl": "",
+  "uploadDate": "2026-02-10",
+  "duration": "PT12M36S"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "蝴蝶涂色新版本上线，更流畅的绘画体验",
+  "datePublished": "2026-02-28",
+  "description": "最新版本全面优化渲染引擎，笔触响应速度提升40%。"
+}
+</script>
+<script>
+// 粒子背景
+(function(){
+  const canvas=document.getElementById('particle-canvas');
+  if(!canvas) return;
+  const ctx=canvas.getContext('2d');
+  let particles=[];
+  function resize(){
+    canvas.width=window.innerWidth;
+    canvas.height=window.innerHeight;
+    const count=Math.min(80,window.innerWidth/20);
+    particles=[];
+    for(let i=0;i<count;i++){
+      particles.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        vx:(Math.random()-0.5)*0.4,
+        vy:(Math.random()-0.5)*0.4,
+        r:Math.random()*3+1,
+        color:Math.random()>0.5?'rgba(124,58,237,0.25)':'rgba(244,114,182,0.25)',
+        alpha:Math.random()*0.5+0.2
+      });
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>canvas.width)p.vx*=-1;
+      if(p.y<0||p.y>canvas.height)p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=p.color;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  resize();
+  draw();
+})();
+// FAQ手风琴
+document.querySelectorAll('.faq-question').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var item=this.parentElement;
+    var isActive=item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(function(i){
+      i.classList.remove('active');
+      i.querySelector('.faq-answer').style.maxHeight=null;
+    });
+    if(!isActive){
+      item.classList.add('active');
+      var answer=item.querySelector('.faq-answer');
+      answer.style.maxHeight=answer.scrollHeight+'px';
+    }
+  });
+});
+// 默认展开第一条
+(function(){
+  var first=document.querySelector('.faq-item.active');
+  if(first){
+    var answer=first.querySelector('.faq-answer');
+    answer.style.maxHeight=answer.scrollHeight+'px';
+  }
+})();
+// 评论数据
+var comments=[
+  {name:"涂色小白",avatar:"涂",date:"2026-02-28",tag:"好评",content:"第一次用蝴蝶涂色，那只蓝色闪蝶画完简直像真的一样！配色引导做得太好了。",likes:68,replies:5},
+  {name:"宝妈小雨",avatar:"雨",date:"2026-02-27",tag:"好评",content:"女儿每天都要涂一只蝴蝶，专注力明显提升了，必须给蝴蝶涂色点赞！",likes:92,replies:8},
+  {name:"艺术系学姐",avatar:"艺",date:"2026-02-27",tag:"观点",content:"作为美术生觉得这app的调色板真不错，尤其是那个莫兰迪色系，很高级。",likes:45,replies:3},
+  {name:"夜猫子画师",avatar:"夜",date:"2026-02-26",tag:"热门",content:"B站看了ASMR视频入坑的，实际涂色体验比视频还治愈！安利朋友来玩了。",likes:120,replies:12},
+  {name:"色彩控小王",avatar:"王",date:"2026-02-26",tag:"讨论",content:"希望增加更多暗黑系风格的蝴蝶，像哥特风那种，可以有吗？",likes:34,replies:9},
+  {name:"绘画爱好者",avatar:"绘",date:"2026-02-25",tag:"理性",content:"对比了市面上几款涂色软件，蝴蝶涂色的图案精准度和颜色丰富度确实是最高的。",likes:56,replies:4},
+  {name:"追蝶少年",avatar:"蝶",date:"2026-02-25",tag:"热议",content:"已经打卡95天了！每天涂一只，看着自己的作品墙好有成就感！",likes:143,replies:15},
+  {name:"设计大大",avatar:"设",date:"2026-02-24",tag:"观点",content:"从设计角度看交互做得相当流畅，渐变笔刷的过渡很自然，细节满分。",likes:38,replies:2},
+  {name:"老张爱画画",avatar:"张",date:"2026-02-24",tag:"评论",content:"退休后开始玩涂色，蝴蝶涂色让我的晚年生活多了好多色彩，心情好了很多。",likes:87,replies:6},
+  {name:"柠檬不酸",avatar:"柠",date:"2026-02-23",tag:"催更",content:"每周更新的速度太慢啦！我已经把图鉴全部涂完了，求加新图案！",likes:54,replies:7},
+  {name:"云的彼端",avatar:"云",date:"2026-02-23",tag:"好评",content:"最惊喜的是云同步，手机上涂一半换iPad接着涂，太方便了！",likes:41,replies:3},
+  {name:"涂鸦小能手",avatar:"涂",date:"2026-02-22",tag:"热门",content:"发现一个玩法：先涂暗色打底，再用亮色叠加，效果超级梦幻！分享给大家。",likes:176,replies:22},
+  {name:"小蝴蝶飞飞",avatar:"小",date:"2026-02-22",tag:"讨论",content:"大家最喜欢哪种蝴蝶？我投蓝色闪蝶一票，涂出来太美了！",likes:23,replies:11},
+  {name:"工作狂阿强",avatar:"强",date:"2026-02-21",tag:"好评",content:"加班后涂一只蝴蝶解压，比刷手机舒服多了，治好了我的焦虑。",likes:67,replies:5},
+  {name:"可可西里",avatar:"可",date:"2026-02-21",tag:"观点",content:"儿童模式做得用心，没有广告无内购陷阱，给孩子玩很放心。",likes:59,replies:4},
+  {name:"南风知我意",avatar:"南",date:"2026-02-20",tag:"热门",content:"照着官方教程学配色，终于从原来的'明度爆炸'进化到'高级感'了！感谢教程！",likes:134,replies:18},
+  {name:"橘子树",avatar:"橘",date:"2026-02-20",tag:"催更",content:"球球官方出一个古风蝴蝶系列，用国风配色，肯定绝美！",likes:89,replies:6},
+  {name:"蓝胖子不是猫",avatar:"蓝",date:"2026-02-19",tag:"好评",content:"离线模式太实用了，地铁上没网络也能涂，时间过得好快。",likes:47,replies:3},
+  {name:"麦田守望者",avatar:"麦",date:"2026-02-19",tag:"理性",content:"用了三个月，发现蝴蝶涂色的更新频率非常稳定，团队真的在认真做产品。",likes:31,replies:2},
+  {name:"初见映画",avatar:"画",date:"2026-02-18",tag:"热议",content:"看到一只涂了一半的蝴蝶突然明白，生活也需要慢慢上色，急不得。",likes:98,replies:7},
+  {name:"一只程序媛",avatar:"程",date:"2026-02-18",tag:"讨论",content:"建议加入AI推荐配色功能，选择困难症每次选颜色都要纠结半天！",likes:76,replies:13},
+  {name:"星星落在海",avatar:"星",date:"2026-02-17",tag:"好评",content:"导出4K高清后打印出来装裱挂墙上，朋友都以为买的艺术画！",likes:88,replies:9},
+  {name:"等等灯等灯",avatar:"灯",date:"2026-02-17",tag:"观点",content:"社区氛围真不错，没有那种乱七八糟的喷子，发作品大家都好友好。",likes:52,replies:4},
+  {name:"夏日的蝉",avatar:"蝉",date:"2026-02-16",tag:"热门",content:"每周三更新就像开盲盒，上周的梦幻紫蝶我涂了三遍！",likes:78,replies:6},
+  {name:"森林里的小鹿",avatar:"鹿",date:"2026-02-16",tag:"好评",content:"客服回复超快，遇到同步问题十分钟就帮我解决了，赞！",likes:29,replies:2},
+  {name:"安静的向日葵",avatar:"向",date:"2026-02-15",tag:"催更",content:"求做花花系列！蝴蝶配花朵背景一起涂，那画面太美不敢想！",likes:66,replies:5},
+  {name:"云深不知处",avatar:"云",date:"2026-02-15",tag:"热议",content:"第一次觉得涂色还能这么解压，特别是涂渐变色的时候，大脑完全放空。",likes:83,replies:4},
+  {name:"半熟芝士",avatar:"芝",date:"2026-02-14",tag:"讨论",content:"大家会不会把作品分享到朋友圈？我都攒了十几张了想整个九宫格。",likes:37,replies:8},
+  {name:"一只小柴犬",avatar:"柴",date:"2026-02-13",tag:"好评",content:"给表妹下载了，她五岁玩得超开心，亲子时光又多了新项目。",likes:44,replies:3},
+  {name:"白熊与企鹅",avatar:"熊",date:"2026-02-13",tag:"观点",content:"希望增加多点光影效果，让蝴蝶更有3D感。目前已经不错了，继续加油！",likes:25,replies:4},
+  {name:"霓虹灯管",avatar:"霓",date:"2026-02-12",tag:"热门",content:"上班摸鱼涂蝴蝶被同事看到，结果整个部门都下载了…现在大家都卷起来了。",likes:211,replies:25},
+  {name:"微风不燥",avatar:"微",date:"2026-02-12",tag:"好评",content:"用了两周后发现自己的审美真的提升了，开始注意到很多生活中的配色细节。",likes:61,replies:3},
+  {name:"小饼干泡牛奶",avatar:"饼",date:"2026-02-11",tag:"讨论",content:"能不能出一个涂色回放功能？想看自己从线稿到成品的过程。",likes:28,replies:6},
+  {name:"雨落青石",avatar:"雨",date:"2026-02-11",tag:"理性",content:"看了App Store的购买记录，不知不觉已经续费一年了，性价比还是可以的。",likes:35,replies:2},
+  {name:"风中的芦笛",avatar:"笛",date:"2026-02-10",tag:"热议",content:"涂完一只蝴蝶后突然想起小时候的梦想是当画家，虽然没实现但在蝴蝶涂色里找到了相似的快乐。",likes:104,replies:9},
+  {name:"蜂蜜柚子茶",avatar:"茶",date:"2026-02-10",tag:"好评",content:"笔刷手感调教得很好，尤其是那种粗颗粒质感，有点像在纸上用蜡笔的感觉。",likes:42,replies:3},
+  {name:"漫游地球",avatar:"漫",date:"2026-02-09",tag:"观点",content:"希望完善AR功能，把蝴蝶投影到现实墙上，那该多酷啊！",likes:57,replies:7},
+  {name:"西红柿炒蛋",avatar:"柿",date:"2026-02-09",tag:"讨论",content:"大家都会先画线稿色还是直接上色？我总怕涂出去，用最小画笔慢慢画…",likes:19,replies:10},
+  {name:"雪山脚下的猫",avatar:"猫",date:"2026-02-08",tag:"好评",content:"最喜欢「幽灵闪蝶」那个图案，黑色翅膀加银色花纹真的绝了。",likes:73,replies:5},
+  {name:"一颗大白菜",avatar:"菜",date:"2026-02-08",tag:"催更",content:"官方能开放用户上传图案的功能吗？我想把自家宠物画成蝴蝶版哈哈。",likes:48,replies:6},
+  {name:"渔舟唱晚",avatar:"渔",date:"2026-02-07",tag:"热门",content:"妈妈说这是她见过的最漂亮的涂色应用，让我教她用。全家都沦陷了。",likes:92,replies:8},
+  {name:"摘星少年",avatar:"星",date:"2026-02-07",tag:"讨论",content:"用平板+触控笔的体验拉满，压感识别很精准，一个渐变能做出十种效果。",likes:39,replies:4},
+  {name:"粉红泡泡机",avatar:"粉",date:"2026-02-06",tag:"好评",content:"蝴蝶涂色的社区是我见过氛围最好的站内社区了，没有广告刷屏，全是作品。",likes:64,replies:5},
+  {name:"梦游仙境的兔",avatar:"兔",date:"2026-02-06",tag:"热议",content:"看了一小时涂色ASMR，然后自己也跟着涂了一只，不知不觉两小时过去了…",likes:115,replies:13},
+  {name:"水墨江南",avatar:"江",date:"2026-02-05",tag:"观点",content:"国风蝴蝶那个「青花瓷蝶」真是绝了，希望多出点这种风格！",likes:81,replies:6},
+  {name:"悬崖上的金鱼",avatar:"鱼",date:"2026-02-05",tag:"讨论",content:"离线模式有时候会丢操作记录，大家遇到过吗？客服说下个版本修复。",likes:17,replies:9},
+  {name:"薄荷微凉",avatar:"薄",date:"2026-02-04",tag:"好评",content:"发现涂蝴蝶的时候心情特别平静，就像给心灵做了一次SPA。",likes:46,replies:3},
+  {name:"午后红茶",avatar:"红",date:"2026-02-04",tag:"催更",content:"图案库已经很丰富了，但我想看到更多夜光蝴蝶的效果！求更新！",likes:33,replies:4},
+  {name:"苍穹之翼",avatar:"苍",date:"2026-02-03",tag:"热门",content:"从用户量看的出来这越来越火了，真心希望别上广告，我们愿意付费支持。",likes:168,replies:20},
+  {name:"银色的月光",avatar:"月",date:"2026-02-03",tag:"好评",content:"蝴蝶涂色治愈了我的精神内耗，现在每天早晨一边喝咖啡一边涂一只，生活很有仪式感。",likes:97,replies:7}
+];
+// 生成评论列表
+function renderComments(){
+  var list=document.getElementById('commentList');
+  if(!list) return;
+  // 随机点赞回复数
+  comments.forEach(function(c){
+    c.likes=Math.floor(Math.random()*999);
+    c.replies=Math.floor(Math.random()*50);
+  });
+  // 按时间降序排序（数据已近似降序）
+  var html='';
+  comments.forEach(function(c){
+    html += `
+      <div class="comment-item">
+        <div class="comment-item-header">
+          <div class="comment-avatar">${c.avatar}</div>
+          <div class="comment-user">${c.name}</div>
+          <div class="comment-time">${c.date} 14:32</div>
+        </div>
+        <div class="comment-tag-row"><span class="comment-tag">🔥 ${c.tag}</span></div>
+        <div class="comment-content">${c.content}</div>
+        <div class="comment-footer">
+          <button class="comment-reply-btn">💬 回复</button>
+          <div class="comment-actions">
+            <span>👍 ${c.likes}</span>
+            <span>💬 ${c.replies}</span>
+          </div>
+        </div>
+      </div>`;
+  });
+  list.innerHTML=html;
+}
+// 提交留言
+function submitComment(){
+  var name=document.getElementById('commentName').value.trim();
+  var content=document.getElementById('commentContent').value.trim();
+  if(!name||!content){
+    alert('请填写昵称和留言内容');
+    return;
+  }
+  var list=document.getElementById('commentList');
+  var html=''+
+    '<div class="comment-item">'+
+    '<div class="comment-item-header">'+
+    '<div class="comment-avatar">'+(name.charAt(0))+'</div>'+
+    '<div class="comment-user">'+name+'</div>'+
+    '<div class="comment-time">刚刚</div>'+
+    '</div>'+
+    '<div class="comment-tag-row"><span class="comment-tag">✨ 新留言</span></div>'+
+    '<div class="comment-content">'+content+'</div>'+
+    '<div class="comment-footer">'+
+    '<button class="comment-reply-btn">💬 回复</button>'+
+    '<div class="comment-actions"><span>👍 0</span><span>💬 0</span></div>'+
+    '</div>'+
+    '</div>';
+  list.insertAdjacentHTML('afterbegin',html);
+  document.getElementById('commentName').value='';
+  document.getElementById('commentContent').value='';
+  alert('留言发布成功！');
+}
+// 初始化
+renderComments();
+</script>
+</body>
+</html>
